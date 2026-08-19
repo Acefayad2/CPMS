@@ -1,8 +1,11 @@
 import type React from "react"
 import "@/styles/globals.css"
+import { Inter } from "next/font/google"
 import type { Metadata } from "next"
 import { ThemeProvider } from "@/components/theme-provider"
 import GlobalSplineLoader from "@/components/GlobalSplineLoader";
+
+const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   title: "Chesapeake Project Management Solutions - CPMS",
@@ -21,7 +24,7 @@ export default function RootLayout({
       <head>
         {/* Removed Spline viewer script to avoid duplicates and incorrect versions */}
       </head>
-      <body className="font-sans">
+      <body className={inter.className}>
         <GlobalSplineLoader />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           {children}
